@@ -80,6 +80,11 @@ impl<R: Read> SessionReader<R> {
         Ok(len)
     }
 
+    /// The bytes read so far that no frame has claimed yet.
+    pub fn buffered(&self) -> &[u8] {
+        &self.buf
+    }
+
     pub fn parse_frame(&mut self) -> Result<Frame, FrameError> {
         match Frame::parse_one(&self.buf) {
             Ok((frame, bytes)) => {
