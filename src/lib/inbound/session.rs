@@ -95,6 +95,11 @@ impl<R: Read> SessionReader<R> {
         Ok(len)
     }
 
+    /// The bytes read so far that no frame has claimed yet.
+    pub fn buffered(&self) -> &[u8] {
+        &self.buf
+    }
+
     /// Take one complete frame off the front of the buffer.
     ///
     /// # Errors
