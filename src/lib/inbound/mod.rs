@@ -13,6 +13,7 @@ use crate::{
     resp::reply::{Replies, Reply, SimpleInner},
 };
 
+#[cfg(unix)]
 pub mod server;
 pub mod session;
 
