@@ -19,9 +19,12 @@ path = "src/lib/lib.rs"
 anyhow = "1.0.102"
 thiserror = "2.0.18"
 wincode = { version = "0.5.3", features = ["derive"] }
+
+[target.'cfg(unix)'.dependencies]
 # SIGTERM/SIGINT handling so a service manager can stop the server cleanly.
 # std has no signal API; this is the smallest thing that does the job.
 signal-hook = "0.3"
+
 [lints.rust]
 unsafe_op_in_unsafe_fn = "deny"
 missing_docs = "warn"

@@ -9,6 +9,7 @@ use crate::domain::command::channel::{ChannelCommandOutcome, SubUnsubInnerEntry}
 use crate::domain::command::outcome::{CommandOutcome, TtlOutcome};
 use crate::resp::reply::{Replies, Reply, SimpleInner};
 
+#[cfg(unix)]
 pub mod server;
 pub mod session;
 
